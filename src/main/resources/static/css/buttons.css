@@ -1,0 +1,8 @@
+.button {
+	display: block;
+	padding: 10px 12px;
+	border: none;
+	background: #ffffff;
+	border-radius: 4px;
+	margin-bottom: 5px;
+}

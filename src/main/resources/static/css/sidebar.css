@@ -1,0 +1,15 @@
+.sidebar {
+	color: #ffffff;
+	background: #031435;
+	width: 320px; /* larghezza */
+	height: 100vh; /* altezza */
+	padding: 40px 18px;
+}
+
+.sidebar .menu {
+	margin-top: 25px;
+}
+
+.sidebar ul {
+	list-style: none;
+}

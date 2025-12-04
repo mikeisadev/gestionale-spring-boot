@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html
+	xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout :: baseLayout(${pageTitle}, ~{::div})}">
+	
+	<div>
+		<h1>Gestione utenti</h1>
+		
+		<!-- Modulo per aggiungere un utente -->
+		<h2>Aggiungi un utente</h2>
+		<form action="/utenti" method="POST">
+			<input type="text" name="nome" placeholder="Inserisci un nome..." />
+			<input type="text" name="cognome" placeholder="Inserisci un cognome..." />
+			<input type="text" name="codiceFiscale" placeholder="Inserisci un codice fiscale..." />
+			<input type="text" name="indirizzo" placeholder="Inserisci un indirizzo..." />
+			
+			<input type="submit" value="INSERISCI UTENTE" />
+		</form>
+		
+		<!-- Lista utenti aggiunti -->
+		<h2>Lista utenti</h2>
+		
+		<ul th:each="presentazione : ${presentazioni}">
+			<li th:text="${presentazione}"></li>
+		</ul>
+	</div>
+	
+</html>
+
