@@ -10,6 +10,13 @@
 	    <link rel="stylesheet" href="/css/style.css" />
 	    <link rel="stylesheet" href="/css/buttons.css" />
 	    <link rel="stylesheet" href="/css/sidebar.css" />
+	    
+	    <!-- Bootstrap -->
+	    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+	
+		<!-- Bootstrap icons -->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">	
 	</head>
 	
 	<body>
@@ -17,19 +24,17 @@
 		<div class="main">
 			<div class="sidebar">
 				<div class="title">
-					<h4 th:text="${titolo}"></h4>
-			
-					<p th:text="${descrizione}"></p>
+					<h4>Gestionale Spring Boot</h4>
 				</div>
 	
 				
 				<div class="menu">
 					<ul>
-						<li><a class="button" href="/">Dashboard</a></li>
-						<li><a class="button" href="/utenti">Utenti</a></li>
-						<li><a class="button" href="/articoli">Articoli</a></li>
-						<li><a class="button" href="/pagine">Pagine</a></li>
-						<li><a class="button" href="/categorie">Categorie</a></li>
+						<li><a class="button" href="/"><i class="bi bi-speedometer"></i> Dashboard</a></li>
+						<li><a class="button" href="/utenti"><i class="bi bi-people"></i> Utenti</a></li>
+						<li><a class="button" href="/articoli"><i class="bi bi-stickies"></i> Articoli</a></li>
+						<li><a class="button" href="/pagine"><i class="bi bi-file-earmark"></i> Pagine</a></li>
+						<li><a class="button" href="/categorie"><i class="bi bi-boxes"></i> Categorie</a></li>
 					</ul>
 				</div>
 			</div>

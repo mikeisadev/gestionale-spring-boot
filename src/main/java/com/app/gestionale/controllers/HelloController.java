@@ -23,10 +23,7 @@ public class HelloController {
 	}
 
 	@GetMapping(value="")
-	public String indexPage(Model model) {
-		model.addAttribute("titolo", "Hello, World!");
-		model.addAttribute("descrizione", "Benvenuto nel mio primo progetto Spring Boot");
-		
+	public String indexPage(Model model) {		
 		return "index";
 	}
 	
@@ -34,19 +31,7 @@ public class HelloController {
 	public String utentiPage(Model model) {		
 		List<UtenteModel> listaUtenti = utenteRepository.findAll();
 		
-		List<String> presentazioni = new ArrayList<>();
-		
-		for (UtenteModel utente : listaUtenti) {
-			String presentazione = utente.getNome() + " " + 
-							       utente.getCognome() + " " + 
-							       utente.getCodiceFiscale() + " " + 
-							       utente.getIndirizzo();
-			
-			presentazioni.add(presentazione);
-		}
-				
 		model.addAttribute("utenti", listaUtenti);
-		model.addAttribute("presentazioni", presentazioni);
 		
 		return "utenti";
 	}

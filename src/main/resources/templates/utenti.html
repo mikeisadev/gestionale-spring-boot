@@ -9,20 +9,59 @@
 		<!-- Modulo per aggiungere un utente -->
 		<h2>Aggiungi un utente</h2>
 		<form action="/utenti" method="POST">
-			<input type="text" name="nome" placeholder="Inserisci un nome..." />
-			<input type="text" name="cognome" placeholder="Inserisci un cognome..." />
-			<input type="text" name="codiceFiscale" placeholder="Inserisci un codice fiscale..." />
-			<input type="text" name="indirizzo" placeholder="Inserisci un indirizzo..." />
+			<div class="mb-3">
+				<label for="nome" class="form-label">Nome</label>
+				<input id="nome" type="text" class="form-control" name="nome" placeholder="Inserisci un nome..." />
+			</div>
+
+			<div class="mb-3">
+				<label for="cognome" class="form-label">Cognome</label>
+				<input id="cognome" type="text" class="form-control" name="cognome" placeholder="Inserisci un cognome..." />
+			</div>
 			
-			<input type="submit" value="INSERISCI UTENTE" />
+			<div class="mb-3">
+				<label for="codiceFiscale" class="form-label">Codice fiscale</label>
+				<input id="codiceFiscale" type="text" class="form-control" name="codiceFiscale" placeholder="Inserisci un codice fiscale..." />
+			</div>
+			
+			<div class="mb-3">
+				<label for="indirizzo" class="form-label">Indirizzo</label>
+				<input id="indirizzo" type="text" class="form-control" name="indirizzo" placeholder="Inserisci un indirizzo..." />
+			</div>
+			
+			
+			<input type="submit" value="INSERISCI UTENTE" class="btn btn-primary" />
 		</form>
 		
 		<!-- Lista utenti aggiunti -->
 		<h2>Lista utenti</h2>
 		
-		<ul th:each="presentazione : ${presentazioni}">
-			<li th:text="${presentazione}"></li>
-		</ul>
+		<table class="table table-striped">
+		  <thead>
+		    <tr>
+		      <th scope="col">ID</th>
+		      <th scope="col">Nome</th>
+		      <th scope="col">Cognome</th>
+		      <th scope="col">Codice fiscale</th>
+		      <th scope="col">Indirizzo</th>
+		      <th scope="col">Data di inserimento</th>
+		    </tr>
+		  </thead>
+		  
+		  <tbody>
+		  
+		    <tr th:each="utente : ${utenti}">
+		      <th scope="row" th:text="${utente.getId}">1</th>
+		      <td th:text="${utente.getNome}"></td>
+		      <td th:text="${utente.getCognome}"></td>
+		      <td th:text="${utente.getCodiceFiscale}"></td>
+		      <td th:text="${utente.getIndirizzo}"></td>
+		      <td th:text="${utente.getInseritoIl}"></td>
+		    </tr>
+		    
+		  </tbody>
+		  
+		</table>
 	</div>
 	
 </html>
