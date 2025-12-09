@@ -1,0 +1,11 @@
+function getUtenti() {
+	
+	for (let i = 0; i < 200; i++) {
+		console.log("BESTEMMIA " + i); 
+	}
+	
+}
+
+document.addEventListener("DOMContentLoaded", e => {
+	getUtenti();
+})

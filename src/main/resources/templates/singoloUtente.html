@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html
+	xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout :: baseLayout(${pageTitle}, ~{::div})}">
+	
+	<div>
+		<form action="/utenti/aggiorna" method="POST">
+			<div class="mb-3">
+				<label for="nome" class="form-label">Nome</label>
+				<input th:value="${utenteSingolo.getNome}" id="nome" type="text" class="form-control" name="nome" placeholder="Inserisci un nome..." />
+			</div>
+
+			<div class="mb-3">
+				<label for="cognome" class="form-label">Cognome</label>
+				<input th:value="${utenteSingolo.getCognome}" id="cognome" type="text" class="form-control" name="cognome" placeholder="Inserisci un cognome..." />
+			</div>
+			
+			<div class="mb-3">
+				<label for="codiceFiscale" class="form-label">Codice fiscale</label>
+				<input th:value="${utenteSingolo.getCodiceFiscale}" id="codiceFiscale" type="text" class="form-control" name="codiceFiscale" placeholder="Inserisci un codice fiscale..." />
+			</div>
+			
+			<div class="mb-3">
+				<label for="indirizzo" class="form-label">Indirizzo</label>
+				<input th:value="${utenteSingolo.getIndirizzo}" id="indirizzo" type="text" class="form-control" name="indirizzo" placeholder="Inserisci un indirizzo..." />
+			</div>
+			
+			<input type="hidden" th:value="${utenteSingolo.getId}" name="idUtente" />
+			
+			<input type="submit" value="AGGIORNA" class="btn btn-primary" />
+		</form>
+	</div>
+</html>

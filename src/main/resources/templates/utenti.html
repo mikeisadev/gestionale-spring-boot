@@ -29,7 +29,6 @@
 				<input id="indirizzo" type="text" class="form-control" name="indirizzo" placeholder="Inserisci un indirizzo..." />
 			</div>
 			
-			
 			<input type="submit" value="INSERISCI UTENTE" class="btn btn-primary" />
 		</form>
 		
@@ -45,6 +44,8 @@
 		      <th scope="col">Codice fiscale</th>
 		      <th scope="col">Indirizzo</th>
 		      <th scope="col">Data di inserimento</th>
+		      <th scope="col">Visualizza</th>
+		      <th scope="col">Elimina</th>
 		    </tr>
 		  </thead>
 		  
@@ -57,6 +58,13 @@
 		      <td th:text="${utente.getCodiceFiscale}"></td>
 		      <td th:text="${utente.getIndirizzo}"></td>
 		      <td th:text="${utente.getInseritoIl}"></td>
+		      <td><a th:href="@{/utenti/} + ${utente.getId}">Vedi questo utente</a></td>
+		    	  <td>
+		    	  	<form th:action="@{/utenti/elimina}" method="POST">
+		    	  		<input type="hidden" name="idUtente" th:value="${utente.getId}" />
+		    	  		<input type="submit" value="Elimina" class="btn btn-primary" />
+		    	  	</form>
+		    	  </td>	
 		    </tr>
 		    
 		  </tbody>

@@ -80,6 +80,10 @@ public class UtenteModel {
 	public LocalDateTime getInseritoIl() {
 		return inseritoIl;
 	}
+	
+	public void setId(Long id) {
+		this.id = id;
+	}
 
 	public Long getId() {
 		return id;
