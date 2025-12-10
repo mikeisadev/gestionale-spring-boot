@@ -47,7 +47,7 @@ public class HelloController {
 		
 		model.addAttribute("utenteSingolo", utenteSingolo);
 		
-		return "singoloUtente";
+		return "datiUtente";
 	}
 	
 	@PostMapping(value="/utenti")
@@ -64,6 +64,13 @@ public class HelloController {
 		return "redirect:/utenti";
 	}
 	
+	/**
+	 * Metodo per eliminare un utente
+	 * 
+	 * @param model
+	 * @param params
+	 * @return
+	 */
 	@PostMapping(value="/utenti/elimina")
 	public String eliminaUtente(Model model, @RequestParam Map<String, String> params) {
 		Long idUtente = Long.parseLong( params.get("idUtente") );
@@ -73,9 +80,11 @@ public class HelloController {
 		return "redirect:/utenti";
 	}
 	
+	/**
+	 * Con questo metodo aggiorno l'utente tramite ID
+	 */
 	@PostMapping(value="/utenti/aggiorna")
 	public String aggiornaUtente(Model model, @RequestParam Map<String, String> params) {
-		// ID Utente fondamentale
 		Long idUtente = Long.parseLong( params.get("idUtente") );
 		
 		String nome = params.get("nome");
@@ -83,13 +92,13 @@ public class HelloController {
 		String codiceFiscale = params.get("codiceFiscale");
 		String indirizzo = params.get("indirizzo");
 		
-		UtenteModel utenteAggiornato = new UtenteModel(nome, cognome, codiceFiscale, indirizzo);
+		UtenteModel utente = new UtenteModel(nome, cognome, codiceFiscale, indirizzo);
 		
-		utenteAggiornato.setId(idUtente);
+		utente.setId(idUtente);
 		
-		utenteRepository.save(utenteAggiornato);
+		utenteRepository.save(utente);
 		
-		return "redirect:/utenti";
+		return "redirect:/utenti/" + idUtente;
 	}
 	
 }

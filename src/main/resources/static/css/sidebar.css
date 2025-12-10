@@ -2,8 +2,9 @@
 	color: #ffffff;
 	background: #031435;
 	width: 320px; /* larghezza */
-	height: 100vh; /* altezza */
+	height: 100%; /* altezza */
 	padding: 40px 18px;
+	position: fixed;
 }
 
 .sidebar .menu {

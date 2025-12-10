@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html
+	xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{layout :: baseLayout(${pageTitle}, ~{::div})}">
+	
+	<div>
+		<div class="mb-2">
+			<a th:href="@{/utenti}"><i class="bi bi-arrow-left"></i> Indietro</a>
+		</div>
+		
+		<h2 th:text="${'Aggiorna utente '} + ${utenteSingolo.nome} + ${' '} + ${utenteSingolo.cognome}"></h2>
+		
+		<form action="/utenti/aggiorna" method="POST">
+			<input type="hidden" name="idUtente" th:value="${utenteSingolo.id}" />
+			
+			<div class="mb-3">
+				<label for="nome" class="form-label">Nome</label>
+				<input id="nome" type="text" class="form-control" name="nome" placeholder="Inserisci un nome..." th:value="${utenteSingolo.nome}" />
+			</div>
+
+			<div class="mb-3">
+				<label for="cognome" class="form-label">Cognome</label>
+				<input id="cognome" type="text" class="form-control" name="cognome" placeholder="Inserisci un cognome..." th:value="${utenteSingolo.cognome}" />
+			</div>
+			
+			<div class="mb-3">
+				<label for="codiceFiscale" class="form-label">Codice fiscale</label>
+				<input id="codiceFiscale" type="text" class="form-control" name="codiceFiscale" placeholder="Inserisci un codice fiscale..." th:value="${utenteSingolo.codiceFiscale}" />
+			</div>
+			
+			<div class="mb-3">
+				<label for="indirizzo" class="form-label">Indirizzo</label>
+				<input id="indirizzo" type="text" class="form-control" name="indirizzo" placeholder="Inserisci un indirizzo..." th:value="${utenteSingolo.indirizzo}" />
+			</div>
+			
+			<input type="submit" value="AGGIORNA UTENTE" class="btn btn-primary" />
+		</form>
+	</div>
+
+</html>

@@ -8,7 +8,7 @@
 		
 		<!-- Modulo per aggiungere un utente -->
 		<h2>Aggiungi un utente</h2>
-		<form action="/utenti" method="POST">
+		<form class="mb-3" action="/utenti" method="POST">
 			<div class="mb-3">
 				<label for="nome" class="form-label">Nome</label>
 				<input id="nome" type="text" class="form-control" name="nome" placeholder="Inserisci un nome..." />
@@ -52,13 +52,13 @@
 		  <tbody>
 		  
 		    <tr th:each="utente : ${utenti}">
-		      <th scope="row" th:text="${utente.getId}">1</th>
+		      <th scope="row" th:text="${utente.id}"></th>
 		      <td th:text="${utente.getNome}"></td>
 		      <td th:text="${utente.getCognome}"></td>
 		      <td th:text="${utente.getCodiceFiscale}"></td>
 		      <td th:text="${utente.getIndirizzo}"></td>
 		      <td th:text="${utente.getInseritoIl}"></td>
-		      <td><a th:href="@{/utenti/} + ${utente.getId}">Vedi questo utente</a></td>
+		      <td><a th:href="@{/utenti/} + ${utente.id}">Vedi questo utente</a></td>
 		    	  <td>
 		    	  	<form th:action="@{/utenti/elimina}" method="POST">
 		    	  		<input type="hidden" name="idUtente" th:value="${utente.getId}" />
